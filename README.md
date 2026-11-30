@@ -1,59 +1,88 @@
-# ItServiceDesk
+# IT Service Desk & Incident Management Portal
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.4.
+A frontend-only Angular 22 application for IT service desk and incident management, using LocalStorage for demo persistence.
 
-## Development server
+## Technology Stack
+- Angular 22 (standalone components)
+- TypeScript
+- HTML / SCSS
+- Angular Router
+- Reactive Forms
+- RxJS
+- LocalStorage
 
-To start a local development server, run:
+## Features
+- Mock authentication with 5 roles (Super Admin, IT Admin, Support Agent, Employee, Manager)
+- Role-based navigation and route protection
+- Ticket creation, listing, details, assignment, priority/status changes, comments, history
+- Dashboard with dynamic stats and charts
+- Employee CRUD and agent directory
+- SLA monitoring with countdown and breach detection
+- Reports (volume, priority, category, resolution, SLA, agent workload)
+- Knowledge base with search and related articles
+- Notification center with unread count
 
+## Folder Structure
+See `src/app/` with `core/`, `shared/`, `layout/`, `features/`, `mock-data/`.
+
+## Installation
 ```bash
-ng serve
+npm install
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+## Development
 ```bash
-ng generate component component-name
+npm start
+```
+Opens at http://localhost:4200
+
+## Build
+```bash
+npm run build
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Demo User Accounts
+Password for all: `password123`
 
-```bash
-ng generate --help
-```
+| Role | Email |
+|------|-------|
+| Super Admin | superadmin@itsd.com |
+| IT Admin | itadmin@itsd.com |
+| Support Agent (active) | alice@itsd.com, bob@itsd.com |
+| Support Agent (inactive) | carol@itsd.com |
+| Employee | john@itsd.com, jane@itsd.com |
+| Manager | mike@itsd.com |
 
-## Building
+You can also register a new employee account.
 
-To build the project run:
+## Application Routes
+- /login, /register
+- /dashboard
+- /tickets, /tickets/create, /tickets/:id
+- /employees, /employees/add, /employees/:id, /employees/:id/edit
+- /sla
+- /reports
+- /knowledge, /knowledge/:id
+- /notifications
 
-```bash
-ng build
-```
+## LocalStorage Details
+Keys are versioned: `itsd:v1:<name>` (users, tickets, notifications, slaPolicies, knowledge, session, seeded). Clear via browser devtools or app logout+clear.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## SLA (Prototype)
+Uses calendar time (minutes) for all priorities. Medium/Low policies described as business hours but approximated as calendar hours in this prototype. Not business-hour accurate.
 
-## Running unit tests
+## Known Limitations
+- Frontend-only; no backend or real authentication.
+- Passwords stored in plain text in LocalStorage (demo only).
+- No real-time updates; data persists in browser LocalStorage.
+- No file attachments.
+- Basic charts (CSS bars) only.
+- Ticket number sequence based on count; not gap-safe.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Future Backend Integration
+- Replace LocalStorage with REST/GraphQL API.
+- Real authentication (JWT/OAuth), password hashing.
+- Server-side pagination, filtering, search.
+- Real business-hour SLA calculations.
+- File attachments, email notifications.
+- Role/permission management.
