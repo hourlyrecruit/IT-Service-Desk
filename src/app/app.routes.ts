@@ -16,8 +16,13 @@ import { KnowledgeListComponent } from './features/knowledge-base/list/knowledge
 import { KnowledgeDetailsComponent } from './features/knowledge-base/details/knowledge-details.component';
 import { NotificationsComponent } from './features/notifications/notifications.component';
 import { authGuard, roleGuard } from './core/guards/auth.guard';
+//import { HomeComponent } from './features/home/home.component';
+import { HomeComponent } from './features/home/home.component';
+
 
 export const routes: Routes = [
+  { path: '', pathMatch: 'full', component: HomeComponent },
+  { path: 'home', component: HomeComponent },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
   {

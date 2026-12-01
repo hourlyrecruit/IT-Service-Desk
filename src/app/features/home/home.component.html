@@ -1,0 +1,108 @@
+<div class="page">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="grid-bg"></div>
+
+  <!-- NAV -->
+  <header class="nav">
+    <a class="brand" routerLink="/"><span class="logo">IT</span> Service Desk</a>
+    <nav class="links" [class.open]="menuOpen()">
+      <a (click)="scrollToSection('features')">Features</a>
+      <a (click)="scrollToSection('how')">How it works</a>
+      <a (click)="scrollToSection('stats')">Why us</a>
+      <a routerLink="/login" class="nav-login" (click)="closeMenu()">Log in</a>
+      <a routerLink="/register" class="nav-cta" (click)="closeMenu()">Get started</a>
+    </nav>
+    <button class="burger" (click)="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="badge"><i></i> Smart IT support platform</span>
+      <h1>Transform Your <span class="gradient-text">IT Support Experience</span></h1>
+      <p>Smart ticket management, seamless support and complete SLA visibility, all in one connected platform.</p>
+      <div class="hero-actions">
+        <a routerLink="/login" class="btn-primary">Log in to workspace <b>→</b></a>
+        <a routerLink="/register" class="btn-ghost">Create account</a>
+      </div>
+      <div class="mini-stats"><div><strong>24/7</strong><small>Support</small></div><div><strong>SLA</strong><small>Tracking</small></div><div><strong>Live</strong><small>Updates</small></div></div>
+    </div>
+
+    <!-- Animated tech-network visual -->
+    <div class="visual">
+      <div class="orbit">
+        <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+        <span class="radar"></span>
+
+        <div class="spin outer-spin">
+          @for (ic of outer; track $index) {
+            <div class="node" [style.--a]="($index * 45) + 'deg'">
+              <i><b class="up"><svg viewBox="0 0 24 24"><path [attr.d]="ic.d"/></svg></b></i>
+            </div>
+          }
+        </div>
+        <div class="spin inner-spin">
+          @for (ic of inner; track $index) {
+            <div class="node in" [style.--a]="($index * 72) + 'deg'">
+              <i><b class="up2"><svg viewBox="0 0 24 24"><path [attr.d]="ic.d"/></svg></b></i>
+            </div>
+          }
+        </div>
+
+        <div class="core">
+          <div class="globe"></div>
+          <div class="phone"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+
+      <div class="people">
+        @for (n of [0,1,2,3,4]; track n) {
+          <div class="avatar" [style.--i]="n"><svg viewBox="0 0 24 24"><path [attr.d]="person"/></svg></div>
+        }
+      </div>
+      <div class="chart">
+        @for (b of bars; track $index) { <span [style.--h]="b + '%'" [style.--d]="($index * 0.12) + 's'"></span> }
+      </div>
+      <div class="chip c1"><i></i> Ticket #1042 resolved</div>
+      <div class="chip c2"><i class="amb"></i> SLA: 2h 15m left</div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="section">
+    <div class="head reveal"><span class="eyebrow">Features</span><h2>Everything your help desk needs</h2></div>
+    <div class="cards">
+      @for (f of features; track f.t) {
+        <article class="card reveal" [style.transition-delay]="($index * 80) + 'ms'">
+          <div class="ci"><svg viewBox="0 0 24 24"><path [attr.d]="f.d"/></svg></div>
+          <h3>{{ f.t }}</h3><p>{{ f.p }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how" class="section">
+    <div class="head reveal"><span class="eyebrow">How it works</span><h2>From problem to solution in 3 steps</h2></div>
+    <div class="steps">
+      @for (s of steps; track s.n) {
+        <div class="step reveal" [style.transition-delay]="($index * 120) + 'ms'"><span>{{ s.n }}</span><h3>{{ s.t }}</h3><p>{{ s.p }}</p></div>
+      }
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="stats" class="section stats">
+    @for (s of stats; track s.l) {
+      <div class="stat reveal"><strong class="gradient-text">{{ s.v }}</strong><small>{{ s.l }}</small></div>
+    }
+  </section>
+
+  <!-- CTA -->
+  <section class="cta reveal">
+    <h2>Ready to simplify your IT support?</h2>
+    <p>Sign in and start managing tickets in minutes.</p>
+    <a routerLink="/login" class="btn-primary">Log in to workspace <b>→</b></a>
+  </section>
+
+  <footer class="foot">© {{ currentYear }} IT Service Desk. All rights reserved.</footer>
+</div>

@@ -9,6 +9,7 @@ import { KnowledgeService } from '../../../core/services/knowledge.service';
   imports: [RouterLink, DatePipe],
   template: `
     @if (article(); as a) {
+    
       <div class="page">
         <a routerLink="/knowledge" class="back">← Back</a>
         <h1>{{ a.title }}</h1>
