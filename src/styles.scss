@@ -15,3 +15,195 @@
 html, body { height: 100%; margin: 0; font-family: var(--font-family); background: var(--color-bg); color: var(--color-dark); }
 
 a { color: var(--color-primary); }
+
+/* =====================================================================
+   LOGIN PAGE – extra styling (added only, nothing above was changed)
+   Selectors are prefixed with "app-login" + a doubled class so they
+   always win over the component's inline styles.
+   ===================================================================== */
+@keyframes loginRise  { from { opacity: 0; transform: translateY(30px) scale(.97); } }
+@keyframes loginDrift { to { transform: translate(70px, 50px) scale(1.2); } }
+@keyframes loginShine { to { background-position: 250% 0; } }
+@keyframes loginGlow  { 50% { box-shadow: 0 0 46px rgba(34,211,238,.75); } }
+@keyframes loginShake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+
+app-login .auth-wrap.auth-wrap {
+  position: relative; overflow: hidden; padding: 24px; color: #e8edff;
+  background:
+    linear-gradient(rgba(120,150,255,.07) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(120,150,255,.07) 1px, transparent 1px) 0 0 / 56px 56px,
+    radial-gradient(1100px 650px at 85% 0%, #10265e 0%, transparent 60%),
+    #060b1f;
+
+  /* animated glow blobs */
+  &::before, &::after {
+    content: ''; position: absolute; border-radius: 50%; filter: blur(90px); opacity: .5;
+    pointer-events: none; animation: loginDrift 12s ease-in-out infinite alternate;
+  }
+  &::before { width: 420px; height: 420px; background: #4f7cff; top: -120px; left: -100px; }
+  &::after  { width: 380px; height: 380px; background: #8b5cf6; bottom: -120px; right: -100px; animation-delay: -5s; }
+
+  .card {
+    position: relative; z-index: 1; max-width: 440px; padding: 42px 36px 34px; border-radius: 22px; color: #e8edff;
+    background: linear-gradient(160deg, rgba(24,40,100,.62), rgba(10,18,52,.8));
+    border: 1px solid rgba(140,170,255,.22);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 60px rgba(79,124,255,.18);
+    animation: loginRise .8s cubic-bezier(.2,.8,.2,1) both;
+
+    /* glowing gradient border */
+    &::before {
+      content: ''; position: absolute; inset: -1px; padding: 1px; border-radius: inherit; pointer-events: none; opacity: .75;
+      background: linear-gradient(135deg, #22d3ee, transparent 40%, #8b5cf6);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    }
+
+    h1 {
+      text-align: center; font-size: 28px; font-weight: 800; letter-spacing: -.5px; margin: 0 0 6px;
+      background: linear-gradient(90deg, #22d3ee, #4f7cff, #8b5cf6, #22d3ee); background-size: 250% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent; animation: loginShine 6s linear infinite;
+      &::before {
+        content: 'IT'; display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto 18px;
+        border-radius: 16px; font-size: 19px; font-weight: 800; color: #fff; -webkit-text-fill-color: #fff;
+        background: linear-gradient(135deg, #4f7cff, #8b5cf6); box-shadow: 0 0 30px rgba(79,124,255,.7);
+        animation: loginGlow 3s ease-in-out infinite;
+      }
+    }
+
+    .sub { text-align: center; color: #9aa8cf; margin: 0 0 22px; font-size: 14.5px; }
+
+    label { color: #b9c6ee; font-size: 12.5px; letter-spacing: .3px; margin: 16px 0 6px; }
+
+    input {
+      padding: 13px 14px; border-radius: 12px; font-size: 14.5px; color: #fff; outline: none;
+      border: 1px solid rgba(140,170,255,.28); background: rgba(8,16,48,.7);
+      transition: border-color .3s, box-shadow .3s, background .3s;
+      &::placeholder { color: #6f7fae; }
+      &:hover { border-color: rgba(140,170,255,.5); }
+      &:focus { border-color: #22d3ee; background: rgba(10,20,60,.92); box-shadow: 0 0 0 4px rgba(34,211,238,.15), 0 0 24px rgba(34,211,238,.25); }
+      &.ng-touched.ng-invalid { border-color: #f87171; }
+      &:-webkit-autofill { -webkit-text-fill-color: #fff; caret-color: #fff; box-shadow: 0 0 0 1000px #0a1440 inset; }
+    }
+
+    button {
+      position: relative; overflow: hidden; margin-top: 26px; padding: 14px; border-radius: 12px; font-size: 15px; letter-spacing: .3px;
+      background: linear-gradient(135deg, #4f7cff, #8b5cf6, #4f7cff); background-size: 200% 100%;
+      box-shadow: 0 10px 30px rgba(79,124,255,.45); transition: transform .3s, box-shadow .3s, background-position .5s;
+      &::after {
+        content: ''; position: absolute; top: 0; left: -75%; width: 50%; height: 100%; transform: skewX(-20deg);
+        background: linear-gradient(120deg, transparent, rgba(255,255,255,.35), transparent); transition: left .7s;
+      }
+      &:hover:not(:disabled) { transform: translateY(-3px); background-position: 100% 0; box-shadow: 0 16px 40px rgba(79,124,255,.65); }
+      &:hover:not(:disabled)::after { left: 130%; }
+      &:active:not(:disabled) { transform: translateY(0); }
+      &:disabled { opacity: .5; box-shadow: none; filter: grayscale(.3); }
+    }
+
+    .err { color: #fca5a5; }
+    .banner { background: rgba(239,68,68,.15); border: 1px solid rgba(239,68,68,.4); padding: 10px 12px; border-radius: 10px; animation: loginShake .5s; }
+
+    .foot { color: #9aa8cf; margin-top: 20px;
+      a { color: #22d3ee; font-weight: 600; text-decoration: none; transition: color .3s; &:hover { color: #fff; text-decoration: underline; } } }
+
+    .demo { margin-top: 22px; padding: 14px; border-radius: 12px; line-height: 1.6; color: #9aa8cf;
+      background: rgba(255,255,255,.04); border: 1px dashed rgba(140,170,255,.35);
+      strong { display: block; margin-bottom: 6px; color: #cfe0ff; } }
+  }
+}
+
+@media (max-width: 480px) { app-login .auth-wrap.auth-wrap .card { padding: 32px 22px 26px; } }
+@media (prefers-reduced-motion: reduce) { app-login .auth-wrap.auth-wrap, app-login .auth-wrap.auth-wrap * { animation: none !important; transition: none !important; } }
+
+
+/* =====================================================================
+   REGISTER PAGE – extra styling (added only)
+   Uses the keyframes defined in the login block above.
+   ===================================================================== */
+@keyframes regSlide { from { opacity: 0; transform: translateX(-40px) scale(.97); } }
+
+app-register .auth-wrap.auth-wrap {
+  position: relative; overflow: hidden; padding: 24px; color: #e8edff;
+  background:
+    linear-gradient(rgba(34,211,238,.06) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(34,211,238,.06) 1px, transparent 1px) 0 0 / 48px 48px,
+    radial-gradient(1000px 600px at 10% 0%, #0b3a5c 0%, transparent 60%),
+    #050b1c;
+
+  &::before, &::after {
+    content: ''; position: absolute; border-radius: 50%; filter: blur(90px); opacity: .5;
+    pointer-events: none; animation: loginDrift 12s ease-in-out infinite alternate;
+  }
+  &::before { width: 400px; height: 400px; background: #22d3ee; top: -120px; right: -100px; }
+  &::after  { width: 380px; height: 380px; background: #4f7cff; bottom: -120px; left: -100px; animation-delay: -5s; }
+
+  .card {
+    position: relative; z-index: 1; max-width: 460px; padding: 40px 36px 32px; border-radius: 22px; color: #e8edff;
+    background: linear-gradient(160deg, rgba(12,44,84,.6), rgba(8,16,48,.82));
+    border: 1px solid rgba(34,211,238,.25);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 60px rgba(34,211,238,.15);
+    animation: regSlide .8s cubic-bezier(.2,.8,.2,1) both;
+
+    &::before {
+      content: ''; position: absolute; inset: -1px; padding: 1px; border-radius: inherit; pointer-events: none; opacity: .8;
+      background: linear-gradient(135deg, #22d3ee, transparent 45%, #4f7cff);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    }
+
+    h1 {
+      text-align: center; font-size: 27px; font-weight: 800; letter-spacing: -.5px; margin: 0 0 6px;
+      background: linear-gradient(90deg, #10b981, #22d3ee, #4f7cff, #10b981); background-size: 250% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent; animation: loginShine 6s linear infinite;
+      &::before {
+        content: 'IT'; display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto 16px;
+        border-radius: 16px; font-size: 19px; font-weight: 800; color: #fff; -webkit-text-fill-color: #fff;
+        background: linear-gradient(135deg, #10b981, #22d3ee); box-shadow: 0 0 30px rgba(34,211,238,.65);
+        animation: loginGlow 3s ease-in-out infinite;
+      }
+    }
+
+    .sub { text-align: center; color: #9fb4d6; margin: 0 0 20px; font-size: 14px; line-height: 1.55; }
+    label { color: #b9c6ee; font-size: 12.5px; letter-spacing: .3px; margin: 14px 0 6px; }
+
+    input, select {
+      padding: 12px 14px; border-radius: 12px; font-size: 14.5px; color: #fff; outline: none;
+      border: 1px solid rgba(34,211,238,.25); background: rgba(8,16,48,.7);
+      transition: border-color .3s, box-shadow .3s, background .3s;
+      &::placeholder { color: #6f7fae; }
+      &:hover { border-color: rgba(34,211,238,.5); }
+      &:focus { border-color: #22d3ee; background: rgba(10,20,60,.92); box-shadow: 0 0 0 4px rgba(34,211,238,.15), 0 0 24px rgba(34,211,238,.25); }
+      &.ng-touched.ng-invalid { border-color: #f87171; }
+      &:-webkit-autofill { -webkit-text-fill-color: #fff; caret-color: #fff; box-shadow: 0 0 0 1000px #0a1440 inset; }
+    }
+    select { cursor: pointer; option { background: #0a1440; color: #fff; } }
+
+    button {
+      position: relative; overflow: hidden; margin-top: 24px; padding: 14px; border-radius: 12px; font-size: 15px; letter-spacing: .3px;
+      background: linear-gradient(135deg, #10b981, #22d3ee, #4f7cff); background-size: 200% 100%;
+      box-shadow: 0 10px 30px rgba(34,211,238,.35); transition: transform .3s, box-shadow .3s, background-position .5s;
+      &::after {
+        content: ''; position: absolute; top: 0; left: -75%; width: 50%; height: 100%; transform: skewX(-20deg);
+        background: linear-gradient(120deg, transparent, rgba(255,255,255,.35), transparent); transition: left .7s;
+      }
+      &:hover:not(:disabled) { transform: translateY(-3px); background-position: 100% 0; box-shadow: 0 16px 40px rgba(34,211,238,.55); }
+      &:hover:not(:disabled)::after { left: 130%; }
+      &:active:not(:disabled) { transform: translateY(0); }
+      &:disabled { opacity: .5; box-shadow: none; filter: grayscale(.3); }
+    }
+
+    .err { color: #fca5a5; }
+    .ok { color: #6ee7b7; }
+    .err.banner { background: rgba(239,68,68,.15); border: 1px solid rgba(239,68,68,.4); padding: 10px 12px; border-radius: 10px; animation: loginShake .5s; }
+    .ok.banner  { background: rgba(16,185,129,.15); border: 1px solid rgba(16,185,129,.45); padding: 10px 12px; border-radius: 10px; }
+
+    .foot { color: #9fb4d6; margin-top: 18px;
+      a { color: #22d3ee; font-weight: 600; text-decoration: none; transition: color .3s; &:hover { color: #fff; text-decoration: underline; } } }
+  }
+}
+
+@media (max-width: 480px) { app-register .auth-wrap.auth-wrap .card { padding: 30px 22px 24px; } }
+@media (prefers-reduced-motion: reduce) { app-register .auth-wrap.auth-wrap, app-register .auth-wrap.auth-wrap * { animation: none !important; transition: none !important; } }

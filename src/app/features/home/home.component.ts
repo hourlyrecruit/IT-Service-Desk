@@ -14,7 +14,6 @@ export class HomeComponent implements AfterViewInit {
   readonly menuOpen = signal(false);
   readonly currentYear = new Date().getFullYear();
 
-  // Outer orbit (8 icons) and inner orbit (5 icons) – single-path line icons
   readonly outer: Ico[] = [
     { d: 'M3 6h18v12H3z M3 6l9 7 9-7' },
     { d: 'M5 5h14v10H5z M2 19h20' },

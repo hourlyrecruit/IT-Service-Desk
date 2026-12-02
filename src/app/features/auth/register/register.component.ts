@@ -13,6 +13,9 @@ import { DEPARTMENTS } from '../../../core/constants';
       <div class="card">
         <h1>Create Account</h1>
         <p class="sub">Register as an employee</p>
+
+<p class="sub">Join IT Service Desk to raise tickets, track SLAs and get faster IT support</p>
+
         <form [formGroup]="form" (ngSubmit)="submit()">
           <label>Name</label>
           <input formControlName="name" />

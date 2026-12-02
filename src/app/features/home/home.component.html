@@ -6,8 +6,10 @@
     <a class="brand" routerLink="/"><span class="logo">IT</span> Service Desk</a>
     <nav class="links" [class.open]="menuOpen()">
       <a (click)="scrollToSection('features')">Features</a>
+      <a (click)="scrollToSection('showcase')">Product tour</a>
       <a (click)="scrollToSection('how')">How it works</a>
-      <a (click)="scrollToSection('stats')">Why us</a>
+      <a (click)="scrollToSection('roles')">Roles</a>
+      <a (click)="scrollToSection('faq')">FAQ</a>
       <a routerLink="/login" class="nav-login" (click)="closeMenu()">Log in</a>
       <a routerLink="/register" class="nav-cta" (click)="closeMenu()">Get started</a>
     </nav>
@@ -67,6 +69,12 @@
     </div>
   </section>
 
+  <!-- MARQUEE -->
+  <div class="marquee"><div class="track">
+    <span>Hardware</span><span>Software</span><span>Network &amp; VPN</span><span>Email</span><span>Access &amp; Security</span><span>Cloud Services</span><span>Onboarding</span><span>Printers</span><span>Mobile Devices</span>
+    <span>Hardware</span><span>Software</span><span>Network &amp; VPN</span><span>Email</span><span>Access &amp; Security</span><span>Cloud Services</span><span>Onboarding</span><span>Printers</span><span>Mobile Devices</span>
+  </div></div>
+
   <!-- FEATURES -->
   <section id="features" class="section">
     <div class="head reveal"><span class="eyebrow">Features</span><h2>Everything your help desk needs</h2></div>
@@ -80,6 +88,59 @@
     </div>
   </section>
 
+  <!-- PRODUCT TOUR -->
+  <section id="showcase" class="section">
+    <div class="head reveal"><span class="eyebrow">Product tour</span><h2>See your help desk in action</h2></div>
+  </section>
+
+  <div class="show">
+    <div class="txt reveal"><span class="eyebrow">Ticket management</span><h2>Every request, perfectly organised</h2>
+      <p>Employees raise tickets in seconds. Agents see priority, status and ownership at a glance, so nothing slips through the cracks.</p>
+      <ul><li>Priority levels from Low to Critical</li><li>Clear status flow: Open, In Progress, Resolved</li><li>Full comment and activity history</li></ul></div>
+    <div class="wrap reveal"><div class="frame"><div class="bar"><i></i><i></i><i></i><em>Tickets</em></div><div class="body">
+      <div class="trow"><b>#1042</b><span>VPN not connecting</span><u class="pill g">Resolved</u></div>
+      <div class="trow"><b>#1043</b><span>Laptop screen flickering</span><u class="pill r">High</u></div>
+      <div class="trow"><b>#1044</b><span>New joiner email setup</span><u class="pill b">In Progress</u></div>
+      <div class="trow"><b>#1045</b><span>Printer offline on floor 3</span><u class="pill a">Open</u></div></div></div>
+      <div class="chip f1"><i></i> 4 agents online</div></div>
+  </div>
+
+  <div class="show rev">
+    <div class="txt reveal"><span class="eyebrow">SLA tracking</span><h2>Never miss a deadline again</h2>
+      <p>Live SLA timers show exactly how much time is left. Breaching tickets are flagged early so your team can act before customers notice.</p>
+      <ul><li>Response and resolution timers</li><li>Automatic breach warnings</li><li>SLA compliance score for managers</li></ul></div>
+    <div class="wrap reveal"><div class="frame"><div class="bar"><i></i><i></i><i></i><em>SLA overview</em></div><div class="body"><div class="gauge">
+      <svg viewBox="0 0 160 160"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+      <circle class="g-bg" cx="80" cy="80" r="64"/><circle class="g-fg" cx="80" cy="80" r="64" transform="rotate(-90 80 80)"/>
+      <text x="80" y="88" text-anchor="middle" fill="#fff" font-size="30" font-weight="800">92%</text></svg>
+      <div class="meter"><div>First response<i style="--w:94%"></i></div><div>Resolution time<i style="--w:88%"></i></div><div>Customer rating<i style="--w:96%"></i></div></div></div></div></div>
+      <div class="chip f2"><i class="amb"></i> 2 tickets near breach</div></div>
+  </div>
+
+  <div class="show">
+    <div class="txt reveal"><span class="eyebrow">Knowledge base</span><h2>Answers before anyone raises a ticket</h2>
+      <p>A searchable library of how-to guides and fixes lets employees solve common problems themselves, which cuts ticket volume and saves your team hours.</p>
+      <ul><li>Instant search across all articles</li><li>Step-by-step troubleshooting guides</li><li>Written and updated by your IT team</li></ul></div>
+    <div class="wrap reveal"><div class="frame"><div class="bar"><i></i><i></i><i></i><em>Knowledge base</em></div><div class="body">
+      <div class="search">How to reset my password</div>
+      <div class="trow art"><span>Reset your password in 3 steps</span><u class="pill b">2 min read</u></div>
+      <div class="trow art"><span>Connect to the company VPN</span><u class="pill b">4 min read</u></div>
+      <div class="trow art"><span>Set up email on your phone</span><u class="pill b">3 min read</u></div></div></div>
+      <div class="chip f1"><i></i> 120+ articles</div></div>
+  </div>
+
+  <div class="show rev">
+    <div class="txt reveal"><span class="eyebrow">Reports &amp; analytics</span><h2>Decisions backed by real numbers</h2>
+      <p>Managers get clear dashboards on ticket volume, resolution speed and team workload, so you can spot trends and plan capacity with confidence.</p>
+      <ul><li>Weekly and monthly performance trends</li><li>Workload split across agents</li><li>Export-ready summaries</li></ul></div>
+    <div class="wrap reveal"><div class="frame"><div class="bar"><i></i><i></i><i></i><em>Reports</em></div><div class="body">
+      <div class="kpis"><div class="kpi"><small>Open</small><strong>24</strong></div><div class="kpi"><small>Resolved</small><strong>318</strong></div><div class="kpi"><small>Avg time</small><strong>2.4h</strong></div></div>
+      <svg viewBox="0 0 300 120" width="100%"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".45"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient></defs>
+      <path d="M0 100 L40 80 L80 88 L120 55 L160 62 L200 30 L240 40 L300 10 L300 120 L0 120Z" fill="url(#ag)"/>
+      <path class="line" pathLength="1" d="M0 100 L40 80 L80 88 L120 55 L160 62 L200 30 L240 40 L300 10"/></svg></div></div>
+      <div class="chip f2"><i></i> +18% faster this month</div></div>
+  </div>
+
   <!-- HOW -->
   <section id="how" class="section">
     <div class="head reveal"><span class="eyebrow">How it works</span><h2>From problem to solution in 3 steps</h2></div>
@@ -90,11 +151,34 @@
     </div>
   </section>
 
+  <!-- ROLES -->
+  <section id="roles" class="section">
+    <div class="head reveal"><span class="eyebrow">Built for everyone</span><h2>The right view for every role</h2></div>
+    <div class="roles">
+      <div class="role reveal"><div class="av" style="--c1:#4f7cff;--c2:#8b5cf6"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21a8 8 0 0 1 16 0"/></svg></div><h3>Super Admin</h3><p>Full control of users, settings and every report.</p></div>
+      <div class="role reveal"><div class="av" style="--c1:#22d3ee;--c2:#4f7cff"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21a8 8 0 0 1 16 0"/></svg></div><h3>IT Admin</h3><p>Manages employees, tickets and SLA policies.</p></div>
+      <div class="role reveal"><div class="av" style="--c1:#8b5cf6;--c2:#ec4899"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21a8 8 0 0 1 16 0"/></svg></div><h3>Support Agent</h3><p>Works tickets, replies fast and beats the SLA clock.</p></div>
+      <div class="role reveal"><div class="av" style="--c1:#f59e0b;--c2:#ef4444"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21a8 8 0 0 1 16 0"/></svg></div><h3>Manager</h3><p>Tracks performance with reports and insights.</p></div>
+      <div class="role reveal"><div class="av" style="--c1:#10b981;--c2:#22d3ee"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21a8 8 0 0 1 16 0"/></svg></div><h3>Employee</h3><p>Raises tickets and finds answers in the knowledge base.</p></div>
+    </div>
+  </section>
+
   <!-- STATS -->
   <section id="stats" class="section stats">
     @for (s of stats; track s.l) {
       <div class="stat reveal"><strong class="gradient-text">{{ s.v }}</strong><small>{{ s.l }}</small></div>
     }
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section">
+    <div class="head reveal"><span class="eyebrow">FAQ</span><h2>Questions, answered</h2></div>
+    <div class="faq reveal">
+      <details><summary>How do I get an account?</summary><p>Click Get started, fill in the registration form and sign in. Your IT admin can also create accounts for you.</p></details>
+      <details><summary>Can I track the status of my ticket?</summary><p>Yes. Every ticket shows its status, priority, assigned agent and full activity history, and you get notified on every update.</p></details>
+      <details><summary>What is an SLA and why does it matter?</summary><p>An SLA is the promised time to respond to and resolve a request. The platform tracks it live and warns your team before a deadline is missed.</p></details>
+      <details><summary>Who can see reports?</summary><p>Reports are available to Super Admins, IT Admins and Managers. Employees only see their own tickets.</p></details>
+    </div>
   </section>
 
   <!-- CTA -->
@@ -104,5 +188,14 @@
     <a routerLink="/login" class="btn-primary">Log in to workspace <b>→</b></a>
   </section>
 
-  <footer class="foot">© {{ currentYear }} IT Service Desk. All rights reserved.</footer>
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="fcols">
+      <div><a class="brand" routerLink="/"><span class="logo">IT</span> Service Desk</a><p>One simple platform for tickets, SLAs, knowledge and reports. Built to keep your business running.</p></div>
+      <div><h4>Product</h4><a routerLink="/login">Tickets</a><a routerLink="/login">SLA tracking</a><a routerLink="/login">Knowledge base</a><a routerLink="/login">Reports</a></div>
+      <div><h4>Account</h4><a routerLink="/login">Log in</a><a routerLink="/register">Create account</a></div>
+      <div><h4>Contact</h4><a>support&#64;itsd.com</a><a>Mon to Fri, 9am to 6pm</a><a>Bengaluru, India</a></div>
+    </div>
+    <div class="copy">© {{ currentYear }} IT Service Desk. All rights reserved.</div>
+  </footer>
 </div>
