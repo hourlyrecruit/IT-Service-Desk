@@ -209,7 +209,6 @@ app-register .auth-wrap.auth-wrap {
 @media (prefers-reduced-motion: reduce) { app-register .auth-wrap.auth-wrap, app-register .auth-wrap.auth-wrap * { animation: none !important; transition: none !important; } }
 
 
-
 /* =====================================================================
    DASHBOARD PAGE – 3D purple glass look + animations (added only)
    Prefixed with "app-dashboard .page.page" so it wins over the
@@ -361,3 +360,271 @@ app-dashboard .page.page {
   app-dashboard .page.page { padding: 22px 14px 90px; .cards, .grid2 { transform: none; } .grid2 .panel:nth-child(n) { transform: none; } }
 }
 @media (prefers-reduced-motion: reduce) { app-dashboard .page.page, app-dashboard .page.page * { animation: none !important; transition: none !important; } }
+
+
+/* =====================================================================
+   CREATE TICKET PAGE – professional light theme (CSS only, no animations)
+   Overrides the dark 3D look of create-ticket.component.ts.
+   Prefixed with "app-create-ticket .stage.stage" so it wins over the
+   component's inline styles. No HTML / TS was changed.
+   ===================================================================== */
+app-create-ticket .stage.stage {
+  display: flex; align-items: flex-start; justify-content: center; min-height: 0; padding: 8px 0 32px; overflow: visible;
+  border-radius: 0; perspective: none; background: transparent; color: #0f172a;
+
+  /* hide the animated space background */
+  .grid, .dot, .cube { display: none; }
+
+  .card3d {
+    max-width: 760px; padding: 0 32px 28px; border-radius: 16px; border: 1px solid #e6e8f0; background: #fff;
+    -webkit-backdrop-filter: none; backdrop-filter: none; transform: none; transition: none; animation: none;
+    box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 12px 28px -14px rgba(16,24,40,.16);
+  }
+
+  h2 {
+    margin: 0 -32px 6px; padding: 18px 32px; font-size: 13px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #5b3fd9; text-shadow: none;
+    background: #f7f5ff; border-bottom: 1px solid #e9e5fb; border-radius: 16px 16px 0 0;
+    &::after { content: 'Fill in the details below and our IT team will get back to you.'; display: block; margin-top: 4px; font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; color: #64748b; }
+  }
+
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+
+  label { margin: 18px 0 7px; font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: #1e293b; }
+  form > label::after, label:has(+ select)::after { content: ' *'; color: #ef4444; }
+
+  input, select, textarea {
+    padding: 11px 14px; border-radius: 10px; border: 1px solid #d5dbe7; background: #fff; color: #0f172a; font-size: 14px; transition: border-color .15s, box-shadow .15s;
+    &::placeholder { color: #94a3b8; }
+    &:hover { border-color: #b4a6f5; }
+    &:focus { border-color: #6246ea; box-shadow: 0 0 0 4px rgba(98,70,234,.14); }
+    &.ng-touched.ng-invalid { border-color: #ef4444; background: #fffafa; }
+  }
+  input, select { height: 44px; }
+  textarea { min-height: 124px; line-height: 1.55; }
+  select { appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center; }
+
+  /* read-only: Ticket ID + Requester */
+  input[readonly] { background: #f1f5f9; border-color: #e2e8f0; color: #475569; cursor: default;
+    &:hover, &:focus { border-color: #e2e8f0; box-shadow: none; } }
+  .id { font-size: 14.5px; font-weight: 700; letter-spacing: .3px; color: #5b3fd9; text-shadow: none; }
+
+  .err { margin-top: 6px; font-size: 12.5px; color: #dc2626; }
+  .err.banner { margin-top: 18px; padding: 12px 14px; border-radius: 10px; border: 1px solid #fecaca; background: #fef2f2; color: #b91c1c; font-size: 13.5px; }
+
+  .acts { justify-content: flex-end; gap: 12px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #eef0f6;
+    .btn { flex: 0 0 auto; padding: 11px 26px; border-radius: 10px; font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; transition: background .15s, border-color .15s; }
+    .sec { background: #fff; color: #334155; border: 1px solid #d5dbe7; &:hover { background: #f8fafc; border-color: #b8c1d3; } }
+    .go { background: #6246ea; color: #fff; box-shadow: 0 1px 2px rgba(98,70,234,.4), 0 6px 14px -6px rgba(98,70,234,.6);
+      &::after { display: none; }
+      &:hover:not(:disabled) { background: #5236d6; transform: none; }
+      &:disabled { background: #c9c1f4; box-shadow: none; opacity: 1; cursor: not-allowed; } }
+  }
+
+  /* success screen */
+  .done { gap: 18px; border-radius: 16px; background: rgba(248,250,252,.96); -webkit-backdrop-filter: none; backdrop-filter: none; animation: none;
+    h3 { font-size: 22px; font-weight: 700; letter-spacing: 0; text-transform: none; color: #166534; text-shadow: none; }
+    p { color: #475569; }
+    .orb { width: 88px; height: 88px; background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 10px 30px -8px rgba(22,163,74,.6); animation: none;
+      svg { width: 44px; height: 44px; }
+      path { stroke-dashoffset: 0; animation: none; } }
+    .ring, .sp { display: none; }
+  }
+}
+
+@media (max-width: 600px) {
+  app-create-ticket .stage.stage {
+    .card3d { padding: 0 20px 22px; }
+    h2 { margin: 0 -20px 6px; padding: 16px 20px; }
+    .row { grid-template-columns: 1fr; }
+    .acts { flex-direction: column-reverse; .btn { width: 100%; } }
+  }
+}
+
+
+/* =====================================================================
+   INNER PAGES – professional light theme (CSS only, no animations)
+   Tickets, Employees (list/add/details), SLA Monitoring, Reports,
+   Knowledge Base (list/details), Notifications + status/priority/SLA badges.
+   Selectors are prefixed with the page's tag name so they win over the
+   components' inline styles. No HTML / TS was changed.
+   ===================================================================== */
+
+/* ---------- 1) Shared look for every inner page ---------- */
+:is(app-ticket-list, app-employee-list, app-sla, app-reports, app-notifications, app-knowledge-list, app-knowledge-details, app-add-employee, app-employee-details) .page.page {
+  color: #0f172a;
+
+  h1 { margin: 0 0 20px; font-size: 26px; font-weight: 700; letter-spacing: -.4px; color: #0f172a;
+    &::after { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; letter-spacing: 0; color: #64748b; } }
+
+  .header-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; h1 { margin: 0; } }
+
+  .btn { display: inline-flex; align-items: center; padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 600; color: #fff; text-decoration: none; background: #6246ea;
+    box-shadow: 0 1px 2px rgba(98,70,234,.4), 0 6px 14px -6px rgba(98,70,234,.6); transition: background .15s; &:hover { background: #5236d6; } }
+  .secondary { padding: 10px 18px; border: 1px solid #d5dbe7; border-radius: 10px; background: #fff; color: #334155; font-size: 14px; font-weight: 600; cursor: pointer;
+    transition: background .15s, border-color .15s; &:hover { background: #f8fafc; border-color: #b8c1d3; } }
+
+  /* filter bar */
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 18px; padding: 14px; background: #fff; border: 1px solid #e6e8f0; border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(16,24,40,.04);
+    label { font-size: 12px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #64748b; }
+    input, select { height: 40px; padding: 0 12px; border: 1px solid #d5dbe7; border-radius: 10px; background: #fff; color: #0f172a; font-size: 13.5px; outline: none; transition: border-color .15s, box-shadow .15s;
+      &:hover { border-color: #b4a6f5; } &:focus { border-color: #6246ea; box-shadow: 0 0 0 4px rgba(98,70,234,.14); } }
+    input[placeholder] { min-width: 240px; padding-left: 38px;
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E") no-repeat 13px center; }
+    select { appearance: none; -webkit-appearance: none; padding-right: 36px; cursor: pointer;
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center; }
+  }
+
+  /* data table */
+  .table-wrap { overflow: auto; background: #fff; border: 1px solid #e6e8f0; border-radius: 14px; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 10px 24px -16px rgba(16,24,40,.14); }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13.5px; }
+  th { padding: 13px 16px; text-align: left; white-space: nowrap; font-size: 11.5px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; color: #5b3fd9; background: #f7f5ff; border-bottom: 1px solid #e9e5fb; }
+  td { padding: 14px 16px; color: #334155; border-bottom: 1px solid #f0f1f6; }
+  tbody tr:hover td { background: #faf9ff; }
+  tbody tr:last-child td { border-bottom: 0; }
+  td a { color: #6246ea; font-weight: 600; text-decoration: none; &:hover { text-decoration: underline; } }
+  td.empty, .empty { padding: 36px 16px; text-align: center; color: #94a3b8; font-size: 14px; }
+
+  .pagination { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 16px; font-size: 13px; color: #64748b;
+    button { padding: 8px 16px; border: 1px solid #d5dbe7; border-radius: 10px; background: #fff; color: #334155; font-size: 13px; font-weight: 600; cursor: pointer;
+      &:hover:not(:disabled) { background: #f7f5ff; border-color: #b4a6f5; color: #5b3fd9; } &:disabled { opacity: .45; cursor: not-allowed; } } }
+
+  /* white content card (reports / details pages) */
+  .panel { margin-bottom: 18px; padding: 22px; background: #fff; border: 1px solid #e6e8f0; border-radius: 14px; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 10px 24px -16px rgba(16,24,40,.14);
+    h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font-size: 15px; font-weight: 700; color: #0f172a;
+      &::before { content: ''; width: 4px; height: 16px; border-radius: 4px; background: linear-gradient(180deg, #6246ea, #a78bfa); } } }
+}
+
+/* page subtitles */
+app-ticket-list .page.page h1::after    { content: 'Track, filter and manage every support request.'; }
+app-employee-list .page.page h1::after  { content: 'Manage your team, roles and account access.'; }
+app-sla .page.page h1::after            { content: 'Live response and resolution deadlines for every ticket.'; }
+app-reports .page.page h1::after        { content: 'Analyse ticket volume, SLA compliance and team performance.'; }
+app-notifications .page.page h1::after  { content: 'Stay up to date with ticket updates and alerts.'; }
+app-knowledge-list .page.page h1::after { content: 'Find answers and step-by-step guides from your IT team.'; }
+app-add-employee .page.page h1::after   { content: 'Create a new employee account and assign a role.'; }
+
+/* ---------- 2) Badges: status / priority / SLA / employee ---------- */
+app-status-badge .badge.badge, app-priority-badge .badge.badge, app-sla-state-badge .badge.badge,
+app-employee-list .page.page .badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border: 1px solid transparent; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap;
+  &::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+}
+app-status-badge .badge.open, app-sla-state-badge .badge.ontrack, app-employee-list .page.page .badge.active { background: #ecfdf3; color: #027a48; border-color: #abefc6; }
+app-status-badge .badge.open        { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+app-status-badge .badge.inprogress, app-sla-state-badge .badge.atrisk { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+app-status-badge .badge.resolved    { background: #ecfdf3; color: #027a48; border-color: #abefc6; }
+app-sla-state-badge .badge.resolved { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+app-sla-state-badge .badge.breached, app-employee-list .page.page .badge.inactive { background: #fef3f2; color: #b42318; border-color: #fecdca; }
+app-priority-badge .badge.critical  { background: #fef3f2; color: #b42318; border-color: #fecdca; }
+app-priority-badge .badge.high      { background: #fff4ed; color: #c4320a; border-color: #f9dbaf; }
+app-priority-badge .badge.medium    { background: #fefce8; color: #a16207; border-color: #fde68a; }
+app-priority-badge .badge.low       { background: #f0f9ff; color: #0369a1; border-color: #bae6fd; }
+
+/* ---------- 3) Employees list: action buttons ---------- */
+app-employee-list .page.page td.actions { display: table-cell; white-space: nowrap;
+  a.link, button { display: inline-block; margin-right: 8px; padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  a.link { color: #5b3fd9; background: #f7f5ff; border: 1px solid #e0d9fb; text-decoration: none; &:hover { background: #efeaff; text-decoration: none; } }
+  button { color: #334155; background: #fff; border: 1px solid #d5dbe7; &:hover { background: #f8fafc; border-color: #b8c1d3; } } }
+
+/* ---------- 4) SLA Monitoring ---------- */
+app-sla .page.page .note { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 18px; padding: 12px 16px; border: 1px solid #fde68a; border-radius: 12px; background: #fffbeb; color: #92400e; font-size: 13px; line-height: 1.5;
+  &::before { content: 'i'; flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #f59e0b; color: #fff; font-size: 12px; font-weight: 700; font-style: italic; } }
+
+/* ---------- 5) Reports ---------- */
+app-reports .page.page {
+  .tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-bottom: 18px; padding: 5px; background: #fff; border: 1px solid #e6e8f0; border-radius: 14px; box-shadow: 0 1px 2px rgba(16,24,40,.04);
+    button { padding: 9px 16px; border: 0; border-radius: 10px; background: transparent; color: #64748b; font-size: 13.5px; font-weight: 600; cursor: pointer;
+      &:hover { background: #f7f5ff; color: #5b3fd9; }
+      &.active { background: #6246ea; color: #fff; box-shadow: 0 4px 10px -4px rgba(98,70,234,.6); } } }
+  .bar-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .bar-label { width: 120px; font-size: 13.5px; font-weight: 500; color: #334155; }
+  .bar-track { flex: 1; height: 12px; border-radius: 999px; background: #eef0f6; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+  .bar-fill[style*="#2563EB"] { background: linear-gradient(90deg, #6246ea, #9b87f5) !important; }
+  .bar-val { width: 40px; text-align: right; font-size: 13.5px; font-weight: 700; color: #0f172a; }
+  .trend { display: flex; align-items: flex-end; gap: 10px; height: 130px; padding-top: 8px; border-bottom: 1px solid #eef0f6; }
+  .trend-bar { min-height: 4px; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #a78bfa, #6246ea); }
+  .trend-label { margin-top: 8px; font-size: 11px; color: #94a3b8; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+  .stat { padding: 18px; text-align: left; background: #fff; border: 1px solid #e6e8f0; border-top: 4px solid #6246ea; border-radius: 14px; box-shadow: 0 1px 2px rgba(16,24,40,.04);
+    .label { font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #64748b; }
+    .val { margin-top: 6px; font-size: 30px; font-weight: 800; color: #0f172a; &.breach { color: #dc2626; } }
+    &:nth-child(2) { border-top-color: #16a34a; } &:nth-child(3) { border-top-color: #dc2626; } &:nth-child(4) { border-top-color: #2563eb; } }
+  .panel table { border: 1px solid #e6e8f0; border-radius: 12px; overflow: hidden; }
+}
+
+/* ---------- 6) Notifications ---------- */
+app-notifications .page.page {
+  .list { display: flex; flex-direction: column; gap: 12px; }
+  .item { padding: 16px 20px 16px 22px; background: #fff; border: 1px solid #e6e8f0; border-radius: 14px; box-shadow: 0 1px 2px rgba(16,24,40,.04); cursor: pointer; transition: border-color .15s, box-shadow .15s;
+    &:hover { border-color: #cdc3fa; box-shadow: 0 8px 20px -12px rgba(98,70,234,.35); }
+    &.unread { background: #f7f5ff; border-color: #e0d9fb; border-left: 4px solid #6246ea; }
+    &.unread .title::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: #6246ea; }
+    .title { font-size: 14.5px; font-weight: 600; color: #0f172a; }
+    .msg { margin-top: 4px; font-size: 13.5px; line-height: 1.55; color: #475569; }
+    .meta { margin-top: 8px; font-size: 12px; color: #94a3b8; } }
+}
+
+/* ---------- 7) Knowledge Base ---------- */
+app-knowledge-list .page.page {
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .card { padding: 22px; background: #fff; border: 1px solid #e6e8f0; border-top: 3px solid #a78bfa; border-radius: 14px; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 10px 24px -16px rgba(16,24,40,.14); transition: border-color .15s, box-shadow .15s;
+    &:hover { border-color: #cdc3fa; border-top-color: #6246ea; box-shadow: 0 14px 28px -16px rgba(98,70,234,.4); }
+    h3 { margin: 0 0 10px; font-size: 16px; font-weight: 700; line-height: 1.35; a { color: #0f172a; text-decoration: none; &:hover { color: #6246ea; } } }
+    .cat { display: inline-block; margin-bottom: 10px; padding: 3px 10px; border-radius: 999px; background: #f1edff; color: #5b3fd9; font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
+    p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.6; color: #64748b; }
+    .tags { gap: 6px; }
+    .tag { padding: 3px 10px; border-radius: 999px; background: #f1f5f9; color: #475569; font-size: 11.5px; &::before { content: '#'; margin-right: 2px; color: #94a3b8; } } }
+}
+:is(app-knowledge-details, app-employee-details) .page.page {
+  .back { display: inline-flex; align-items: center; padding: 7px 14px; border: 1px solid #e6e8f0; border-radius: 999px; background: #fff; color: #475569; font-size: 13px; font-weight: 600; text-decoration: none;
+    &:hover { background: #f7f5ff; border-color: #cdc3fa; color: #5b3fd9; } }
+  h1 { margin: 16px 0 8px; font-size: 30px; line-height: 1.25; }
+  .meta { margin-bottom: 22px; font-size: 13px; color: #64748b; }
+  .content { font-size: 15px; line-height: 1.8; color: #334155; }
+  ul li { padding: 12px 0; border-bottom: 1px solid #f0f1f6; font-size: 14px; color: #64748b; &:last-child { border-bottom: 0; } a { color: #6246ea; font-weight: 600; text-decoration: none; &:hover { text-decoration: underline; } } }
+  .row { padding: 13px 0; border-bottom: 1px solid #f0f1f6; font-size: 14px; color: #0f172a; &:last-child { border-bottom: 0; } span:first-child { min-width: 140px; font-weight: 500; color: #64748b; } }
+}
+
+/* ---------- 8) Add Employee form ---------- */
+app-add-employee .page.page .card {
+  max-width: 720px; padding: 0 32px 28px; border: 1px solid #e6e8f0; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 12px 28px -14px rgba(16,24,40,.16);
+  &::before { content: 'Employee details'; display: block; margin: 0 -32px 8px; padding: 18px 32px; font-size: 13px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #5b3fd9; background: #f7f5ff; border-bottom: 1px solid #e9e5fb; border-radius: 16px 16px 0 0; }
+
+  form { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; grid-auto-flow: row dense; }
+  form > * { grid-column: 1 / -1; }
+  form > label:nth-of-type(1), form > input:nth-of-type(1), form > label:nth-of-type(3), form > select:nth-of-type(1) { grid-column: 1; }
+  form > label:nth-of-type(2), form > input:nth-of-type(2), form > label:nth-of-type(4), form > select:nth-of-type(2) { grid-column: 2; }
+
+  label { margin: 18px 0 7px; font-size: 13px; font-weight: 600; color: #1e293b; }
+  label:not(:has(input))::after { content: ' *'; color: #ef4444; }
+  label:has(input[type="checkbox"]) { display: flex; align-items: center; gap: 10px; margin-top: 22px; cursor: pointer; }
+  input[type="checkbox"] { width: 18px; height: 18px; padding: 0; accent-color: #6246ea; }
+
+  input:not([type="checkbox"]), select { height: 44px; padding: 0 14px; border: 1px solid #d5dbe7; border-radius: 10px; background: #fff; color: #0f172a; font-size: 14px; outline: none; transition: border-color .15s, box-shadow .15s;
+    &:hover { border-color: #b4a6f5; } &:focus { border-color: #6246ea; box-shadow: 0 0 0 4px rgba(98,70,234,.14); } &.ng-touched.ng-invalid { border-color: #ef4444; background: #fffafa; } }
+  select { appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center; }
+
+  .err { margin-top: 6px; font-size: 12.5px; color: #dc2626; }
+  .err.banner { margin-top: 18px; padding: 12px 14px; border: 1px solid #fecaca; border-radius: 10px; background: #fef2f2; color: #b91c1c; font-size: 13.5px; }
+
+  .actions { gap: 12px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #eef0f6;
+    button { padding: 11px 26px; border: 0; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    button[type="submit"] { background: #6246ea; color: #fff; box-shadow: 0 1px 2px rgba(98,70,234,.4), 0 6px 14px -6px rgba(98,70,234,.6);
+      &:hover:not(:disabled) { background: #5236d6; } &:disabled { background: #c9c1f4; box-shadow: none; opacity: 1; cursor: not-allowed; } }
+    .secondary { background: #fff; color: #334155; border: 1px solid #d5dbe7; &:hover { background: #f8fafc; border-color: #b8c1d3; } } }
+}
+
+/* ---------- 9) Phones ---------- */
+@media (max-width: 640px) {
+  :is(app-ticket-list, app-employee-list) .page.page .header-row { flex-direction: column; }
+  :is(app-ticket-list, app-employee-list, app-sla, app-reports, app-knowledge-list) .page.page .filters input[placeholder] { min-width: 100%; }
+  app-add-employee .page.page .card { padding: 0 20px 22px;
+    &::before { margin: 0 -20px 6px; padding: 16px 20px; }
+    form { grid-template-columns: 1fr; }
+    form > label:nth-of-type(n), form > input:nth-of-type(n), form > select:nth-of-type(n) { grid-column: 1; }
+    .actions { flex-direction: column-reverse; button { width: 100%; } } }
+}

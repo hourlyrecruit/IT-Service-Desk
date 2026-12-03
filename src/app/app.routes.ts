@@ -3,7 +3,10 @@ import { LoginComponent } from './features/auth/login/login.component';
 import { RegisterComponent } from './features/auth/register/register.component';
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
 import { DashboardComponent } from './features/dashboard/dashboard.component';
+
 import { TicketListComponent } from './features/tickets/list/ticket-list.component';
+
+//import { TicketListComponent } from './features/tickets/list/ticket-list.component';
 import { CreateTicketComponent } from './features/tickets/create/create-ticket.component';
 import { TicketDetailsComponent } from './features/tickets/details/ticket-details.component';
 import { EmployeeListComponent } from './features/employees/list/employee-list.component';
